@@ -504,6 +504,11 @@ body.detail-open { overflow: hidden; }
 .site-footer { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 6vw; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
 .site-footer div { display: flex; gap: 18px; }
 .site-footer a { color: var(--forest); }
+.footer-contacts { display:flex; align-items:center; gap:10px !important; flex-wrap:wrap; }
+.footer-contact { width:38px; height:38px; display:grid; place-items:center; border:1px solid rgba(40,81,63,.25); border-radius:50%; background:rgba(255,255,255,.58); font-family:'Segoe UI',Arial,sans-serif; font-size:10px; font-weight:700; text-decoration:none; transition:transform .2s,background .2s,color .2s; }
+.footer-contact:hover { color:#fff; background:var(--forest); transform:translateY(-2px); }
+.footer-contact-max { font-size:8px; letter-spacing:-.03em; }
+.footer-phone { margin-left:6px; font-size:14px; white-space:nowrap; }
 .source-dot.sequence { background: #f7d892; color: var(--forest-deep); }
 .sequence-art { background: radial-gradient(circle at 50% 45%,#f6d589 0 18%,#e6b866 19% 20%,#ece9dc 21% 100%); }
 .sequence-art span { color: var(--forest-deep); font-size: 48px; }
@@ -887,6 +892,22 @@ kbd { font-size: 13px; }
 .footer-brand::before { content:''; width:36px; height:36px; flex:0 0 auto; background:url('/assets/logo-zh-circle.svg') center / contain no-repeat; }
 .footer-brand strong { font-family:'Segoe UI Light','Segoe UI',Arial,sans-serif; font-size:16px; font-weight:300; letter-spacing:-.025em; text-transform:lowercase; }
 .footer-brand small { color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+.format-card-mix .format-media img { object-position:center 46%; }
+.yoga-mix-hero { grid-template-columns:minmax(280px,.72fr) minmax(380px,1.28fr); }
+.yoga-mix-video-card { width:min(100%,405px); min-height:0; aspect-ratio:9/16; align-self:center; justify-self:center; background:#172d25; display:grid; place-items:center; overflow:hidden; }
+.yoga-mix-video-card video { display:block; width:100%; height:100%; object-fit:cover; background:#172d25; }
+.yoga-mix-solo { display:grid; grid-template-columns:minmax(240px,.8fr) minmax(280px,1.2fr); align-items:center; gap:clamp(34px,8vw,110px); padding:64px 7vw; background:#fffdf8; }
+.yoga-mix-solo h2 { margin:10px 0 20px; font-family:Georgia,serif; font-size:clamp(38px,4.6vw,64px); font-weight:400; line-height:.96; letter-spacing:-.04em; }
+.yoga-mix-solo h2 em { color:var(--forest); font-weight:400; }
+.yoga-mix-solo p { max-width:520px; font-size:18px; line-height:1.55; }
+.yoga-mix-solo video { justify-self:center; width:min(100%,360px); max-height:620px; border-radius:28px; background:#172d25; box-shadow:0 20px 48px rgba(34,55,44,.16); }
+@media (max-width:760px) {
+  .yoga-mix-hero { grid-template-columns:1fr; }
+  .yoga-mix-page .yoga-mix-video-card { width:min(100%,340px); min-height:0; aspect-ratio:9/16; }
+  .yoga-mix-solo { grid-template-columns:1fr; padding:46px 20px; }
+  .yoga-mix-solo video { width:min(100%,320px); }
+  .footer-phone { width:100%; margin:4px 0 0; }
+}
 
 /* Временное приглашение на открытый мастер-класс */
 .event-invite-strip {
