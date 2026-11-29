@@ -508,6 +508,11 @@ body.detail-open { overflow: hidden; }
 .footer-contact { width:38px; height:38px; display:grid; place-items:center; border:1px solid rgba(40,81,63,.25); border-radius:50%; background:rgba(255,255,255,.58); font-family:'Segoe UI',Arial,sans-serif; font-size:10px; font-weight:700; text-decoration:none; transition:transform .2s,background .2s,color .2s; }
 .footer-contact:hover { color:#fff; background:var(--forest); transform:translateY(-2px); }
 .footer-contact-max { font-size:8px; letter-spacing:-.03em; }
+.footer-contact:not(.footer-contact-max) { font-size:0; }
+.footer-contact:not(.footer-contact-max)::before { content:''; width:23px; height:23px; background:currentColor; -webkit-mask:center / contain no-repeat; mask:center / contain no-repeat; }
+.footer-contact[aria-label="Telegram"]::before { -webkit-mask-image:url('/assets/icon-telegram.svg'); mask-image:url('/assets/icon-telegram.svg'); }
+.footer-contact[aria-label="WhatsApp"]::before { -webkit-mask-image:url('/assets/icon-whatsapp.svg'); mask-image:url('/assets/icon-whatsapp.svg'); }
+.footer-contact[aria-label="Instagram"]::before { -webkit-mask-image:url('/assets/icon-instagram.svg'); mask-image:url('/assets/icon-instagram.svg'); }
 .footer-phone { margin-left:6px; font-size:14px; white-space:nowrap; }
 .source-dot.sequence { background: #f7d892; color: var(--forest-deep); }
 .sequence-art { background: radial-gradient(circle at 50% 45%,#f6d589 0 18%,#e6b866 19% 20%,#ece9dc 21% 100%); }
@@ -531,7 +536,7 @@ body.detail-open { overflow: hidden; }
   .section-heading { grid-template-columns: 1fr; gap: 18px; }
   .explore-grid, .about-values { grid-template-columns: 1fr 1fr; }
   .formats-grid { grid-template-columns: 1fr 1fr; }
-  .format-card:last-child { grid-column: 1 / -1; }
+  .format-card:last-child { grid-column: auto; }
   .practice-page-hero, .practice-story { grid-template-columns: 1fr; }
   .flow-schedule-film { grid-template-columns: 1fr; gap: 30px; }
   .flow-secondary-video { justify-self: start; width: min(100%,390px); }
@@ -892,7 +897,7 @@ kbd { font-size: 13px; }
 .footer-brand::before { content:''; width:36px; height:36px; flex:0 0 auto; background:url('/assets/logo-zh-circle.svg') center / contain no-repeat; }
 .footer-brand strong { font-family:'Segoe UI Light','Segoe UI',Arial,sans-serif; font-size:16px; font-weight:300; letter-spacing:-.025em; text-transform:lowercase; }
 .footer-brand small { color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
-.format-card-mix .format-media img { object-position:center 46%; }
+.format-card-mix .format-media img { object-position:center 66%; }
 .yoga-mix-hero { grid-template-columns:minmax(280px,.72fr) minmax(380px,1.28fr); }
 .yoga-mix-video-card { width:min(100%,405px); min-height:0; aspect-ratio:9/16; align-self:center; justify-self:center; background:#172d25; display:grid; place-items:center; overflow:hidden; }
 .yoga-mix-video-card video { display:block; width:100%; height:100%; object-fit:cover; background:#172d25; }
