@@ -5,7 +5,7 @@ function escapeContentText(value) {
 const flowCardsEl = document.getElementById("flowCards");
 if (flowCardsEl && window.INSIDE_FLOW_RECORDINGS) {
   flowCardsEl.innerHTML = window.INSIDE_FLOW_RECORDINGS.map((flow, index) => `
-    <a class="flow-card" href="${flow.url}" target="_blank" rel="noopener noreferrer" aria-label="Открыть флоу: ${escapeContentText(flow.title)}">
+    <button class="flow-card" type="button" data-flow-url="${flow.url}" data-flow-title="${escapeContentText(flow.title)}" aria-label="Смотреть флоу: ${escapeContentText(flow.title)}">
       <span class="flow-number">${String(index + 1).padStart(2, "0")}</span>
       <span class="flow-cover">
         <img src="${flow.thumbnail}" alt="" loading="lazy" />
@@ -13,12 +13,67 @@ if (flowCardsEl && window.INSIDE_FLOW_RECORDINGS) {
         <span class="class-duration">${flow.duration}</span>
       </span>
       <span class="flow-copy">
-        <small>Полная версия</small>
+        <small>Флоу в VK</small>
         <strong>${escapeContentText(flow.title)}</strong>
-        <span>Смотреть флоу <b aria-hidden="true">↗</b></span>
+        <span>Смотреть флоу</span>
       </span>
-    </a>
+    </button>
   `).join("");
+
+  const flowModal = document.createElement("div");
+  flowModal.className = "vk-flow-modal";
+  flowModal.setAttribute("role", "dialog");
+  flowModal.setAttribute("aria-modal", "true");
+  flowModal.setAttribute("aria-label", "Видео Inside Flow");
+  flowModal.innerHTML = `
+    <div class="vk-flow-dialog">
+      <button class="vk-flow-close" type="button" aria-label="Закрыть видео">×</button>
+      <div class="vk-flow-frame"><iframe title="Видео Inside Flow" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+      <p class="vk-flow-title"></p>
+    </div>
+  `;
+  document.body.append(flowModal);
+
+  const flowFrame = flowModal.querySelector("iframe");
+  const flowTitle = flowModal.querySelector(".vk-flow-title");
+  const flowClose = flowModal.querySelector(".vk-flow-close");
+
+  const pausePageMedia = () => {
+    document.querySelectorAll("video, audio").forEach((media) => media.pause());
+  };
+
+  const getVkEmbedUrl = (url) => {
+    const match = String(url).match(/clip(-?\d+)_(\d+)/);
+    if (!match) return "";
+    return `https://vkvideo.ru/video_ext.php?oid=${encodeURIComponent(match[1])}&id=${encodeURIComponent(match[2])}&hd=2&autoplay=1`;
+  };
+
+  const closeFlowModal = () => {
+    flowModal.classList.remove("open");
+    document.body.classList.remove("video-modal-open");
+    flowFrame.src = "about:blank";
+  };
+
+  flowCardsEl.addEventListener("click", (event) => {
+    const card = event.target.closest("[data-flow-url]");
+    if (!card) return;
+    const embedUrl = getVkEmbedUrl(card.dataset.flowUrl);
+    if (!embedUrl) return;
+    pausePageMedia();
+    flowTitle.textContent = card.dataset.flowTitle || "Inside Flow";
+    flowFrame.src = embedUrl;
+    flowModal.classList.add("open");
+    document.body.classList.add("video-modal-open");
+    flowClose.focus();
+  });
+
+  flowClose.addEventListener("click", closeFlowModal);
+  flowModal.addEventListener("click", (event) => {
+    if (event.target === flowModal) closeFlowModal();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && flowModal.classList.contains("open")) closeFlowModal();
+  });
 }
 
 const classCardsEl = document.getElementById("classCards");
@@ -53,7 +108,7 @@ function renderClassCards() {
       <span class="class-copy">
         <small>${recordingLabels[recording.style]}</small>
         <strong>${escapeContentText(recording.title)}</strong>
-        <span>Смотреть на YouTube <b aria-hidden="true">↗</b></span>
+        <span>Смотреть запись <b aria-hidden="true">↗</b></span>
       </span>
     </a>
   `).join("");

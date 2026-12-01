@@ -1,13 +1,10 @@
 window.INSIDE_FLOW_RECORDINGS = [
-  { id: "TsgYJ7oOCU8", title: "Йога в потоке. Флоу", duration: "3:30" },
-  { id: "qEVGqXRs3io", title: "Human — Rag'n'Bone Man", duration: "3:17" },
-  { id: "ONl2TzVywWk", title: "My Heart Will Go On", duration: "5:06" },
-  { id: "Plm1yKX4PLQ", title: "Dreamer — LP", duration: "3:22" },
-  { id: "0aHrdy41IsM", title: "Zombie — The Cranberries", duration: "4:55" },
-  { id: "4cy6aPOsNjo", title: "Revolution — UNSECRET feat. Ruelle", duration: "4:28" },
-  { id: "jTZ2XetGAog", title: "Human — Rag'n'Bone Man · другая запись", duration: "3:17" }
-].map((flow) => ({
-  ...flow,
-  thumbnail: `https://i.ytimg.com/vi/${flow.id}/hqdefault.jpg`,
-  url: `https://www.youtube.com/watch?v=${flow.id}&list=PLsohTQgxwCd0YOTB8znKTmwpbhH9a9XtN`
-}));
+  { title: "Human — Rag'n'Bone Man", duration: "1:07", thumbnail: "/assets/flow-human-vk-vertical.jpg", url: "https://vk.ru/clip-214260570_456239051" },
+  { title: "Legends Are Made — Sam Tinnesz", duration: "0:59", thumbnail: "/assets/flow-stadium-vk-vertical.jpg", url: "https://vk.ru/clip-214260570_456239056" },
+  { title: "Ego — BECCAA", duration: "1:12", thumbnail: "/assets/flow-vk-456239053.jpg", url: "https://vk.ru/clip-214260570_456239053" },
+  { title: "LOUD — Sofia Carson", duration: "1:05", thumbnail: "/assets/flow-vk-456239055.jpg", url: "https://vk.ru/clip-214260570_456239055" },
+  { title: "Jericho — Iniko", duration: "0:52", thumbnail: "/assets/flow-vk-456239067.jpg", url: "https://vk.ru/clip-214260570_456239067" },
+  { title: "Signals — Regard & Kwabs", duration: "0:59", thumbnail: "/assets/flow-vk-456239050.jpg", url: "https://vk.ru/clip-214260570_456239050" },
+  { title: "Into the Wild — LP", duration: "0:49", thumbnail: "/assets/flow-vk-456239045.jpg", url: "https://vk.ru/clip-214260570_456239045" },
+  { title: "Cold — Jonathan Roy", duration: "0:58", thumbnail: "/assets/flow-vk-456239049.jpg", url: "https://vk.ru/clip-214260570_456239049" }
+];

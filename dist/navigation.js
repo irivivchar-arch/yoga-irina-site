@@ -58,4 +58,40 @@
       // The fallback anchors still return to the correct section.
     }
   });
+
+  // Only one media item should play at a time. The listener is delegated so it
+  // also covers videos inserted later by page scripts.
+  document.addEventListener("play", (event) => {
+    const currentMedia = event.target;
+    if (!(currentMedia instanceof HTMLMediaElement)) return;
+
+    document.querySelectorAll("video, audio").forEach((media) => {
+      if (media !== currentMedia && !media.paused) media.pause();
+    });
+  }, true);
+
+  const lazyVideos = document.querySelectorAll("video[data-lazy-video]");
+  if (lazyVideos.length) {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const loadVideo = (video) => {
+      const source = video.querySelector("source[data-src]");
+      if (!source || source.src) return;
+      source.src = source.dataset.src;
+      video.load();
+      if (!reducedMotion) video.play().catch(() => {});
+    };
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          loadVideo(entry.target);
+          observer.unobserve(entry.target);
+        });
+      }, { rootMargin: "220px 0px" });
+      lazyVideos.forEach((video) => observer.observe(video));
+    } else {
+      lazyVideos.forEach(loadVideo);
+    }
+  }
 })();
