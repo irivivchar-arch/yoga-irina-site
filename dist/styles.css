@@ -1301,6 +1301,7 @@ video:-webkit-full-screen,
 .online-offer,
 .online-steps,
 .online-about,
+.online-reviews,
 .online-final-cta {
   padding-left:max(7vw,calc((100vw - 1440px) / 2));
   padding-right:max(7vw,calc((100vw - 1440px) / 2));
