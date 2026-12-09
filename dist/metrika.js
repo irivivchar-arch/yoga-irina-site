@@ -43,7 +43,6 @@
     if (host === "max.ru") sendGoal("contact_max");
     else if (host === "t.me" || host === "telegram.me") sendGoal("contact_telegram");
     else if (host === "wa.me" || host.endsWith("whatsapp.com")) sendGoal("contact_whatsapp");
-    else if (host === "instagram.com") sendGoal("contact_instagram");
     else if (url.protocol === "tel:") sendGoal("contact_phone");
 
     if (url.origin === location.origin && url.pathname.startsWith("/contacts")) sendGoal("open_contacts");

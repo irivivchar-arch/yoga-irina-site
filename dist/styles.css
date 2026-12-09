@@ -540,7 +540,6 @@ body.video-modal-open { overflow: hidden; }
 .footer-contact:not(.footer-contact-max)::before { content:''; width:23px; height:23px; background:currentColor; -webkit-mask:center / contain no-repeat; mask:center / contain no-repeat; }
 .footer-contact[aria-label="Telegram"]::before { -webkit-mask-image:url('/assets/icon-telegram.svg'); mask-image:url('/assets/icon-telegram.svg'); }
 .footer-contact[aria-label="WhatsApp"]::before { -webkit-mask-image:url('/assets/icon-whatsapp.svg'); mask-image:url('/assets/icon-whatsapp.svg'); }
-.footer-contact[aria-label="Instagram"]::before { -webkit-mask-image:url('/assets/icon-instagram.svg'); mask-image:url('/assets/icon-instagram.svg'); }
 .footer-phone { margin-left:6px; font-size:14px; white-space:nowrap; }
 .source-dot.sequence { background: #f7d892; color: var(--forest-deep); }
 .sequence-art { background: radial-gradient(circle at 50% 45%,#f6d589 0 18%,#e6b866 19% 20%,#ece9dc 21% 100%); }
@@ -1386,6 +1385,7 @@ video:-webkit-full-screen,
 .online-waitlist h2 { max-width:760px; margin:7px 0 12px; font-size:clamp(32px,3.5vw,48px); }
 .online-waitlist p:not(.eyebrow) { max-width:790px; margin:0; color:#4d5d53; font-size:16px; line-height:1.5; }
 .online-waitlist-actions { min-width:260px; display:grid; gap:12px; justify-items:start; }
+.online-waitlist-actions p { margin:0; }
 .online-waitlist-actions a:not(.button) { color:var(--forest-deep); font-size:13px; font-weight:700; }
 
 .online-steps { padding-top:68px; padding-bottom:74px; background:var(--paper); }
